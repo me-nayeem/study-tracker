@@ -3,12 +3,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { getSubjectArt, type SubjectArt } from "@/lib/subject-art";
 import type { FeatureKey } from "@/lib/coming-soon";
 import { NotifyMeButton } from "@/components/shared/notify-me-button";
 import { ProgressBar } from "@/components/shared/progress-bar";
-import { PORISSHROMI } from "@/lib/site-config";
 
 export type SubjectCardPaper = {
   id: string;
@@ -86,7 +85,6 @@ export function SubjectCardDeck({
             index={subjects.length + index}
           />
         ))}
-        <PorisshromiCard index={subjects.length + upcoming.length} />
       </div>
     </GuestContext>
   );
@@ -364,58 +362,4 @@ function UpcomingSubjectCard({
   );
 }
 
-/** Promo for our admission MCQ game: same card shape, gold edge, links out once it's live. */
-function PorisshromiCard({ index }: { index: number }) {
-  const url = PORISSHROMI.url;
 
-  return (
-    <div
-      className={`subject-card ${url ? "" : "subject-card--soon"}`}
-      style={{ "--float-delay": `${-(index % 4) * 1.3}s` } as React.CSSProperties}
-    >
-      <div className="subject-card-float">
-        <div className="relative aspect-3/4">
-          <div className="deck-face border-gold/35 @container">
-            <span className="card-well relative m-1.5 block min-h-0 flex-1 rounded-[0.95rem]">
-              <span className="absolute inset-[11%]">
-                <Image
-                  src={PORISSHROMI.logo.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 220px, (min-width: 1024px) 26vw, 40vw"
-                  quality={90}
-                  className="object-contain mix-blend-lighten"
-                />
-              </span>
-              <Chip>🎮 MCQ game</Chip>
-            </span>
-
-            <div className="px-3 pt-1.5 pb-3 @min-[200px]:px-4 @min-[200px]:pb-4">
-              <p className="text-foreground truncate text-sm font-semibold @min-[200px]:text-base">
-                {PORISSHROMI.name}
-              </p>
-              <p className="text-text-secondary mt-0.5 mb-2 truncate text-[11px] @min-[200px]:text-xs">
-                {PORISSHROMI.tagline}
-              </p>
-              {url ? (
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-gold text-ink hover:bg-gold-soft inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors active:scale-[0.97] @min-[200px]:text-xs"
-                >
-                  Play now
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              ) : (
-                <span className="bg-gold/10 text-gold inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold @min-[200px]:text-xs">
-                  Launching soon
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
