@@ -10,7 +10,6 @@ import { SignOutButton } from "@/components/student/sign-out-button";
 
 const MORE_LINKS = [
   { label: "Send feedback", href: "/feedback", icon: MessageSquareText },
-  { label: "Contact us", href: "/contact", icon: Mail },
   { label: "Privacy policy", href: "/privacy", icon: ShieldCheck },
   { label: "Terms of service", href: "/terms", icon: FileText },
 ];
